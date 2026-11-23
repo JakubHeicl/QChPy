@@ -3,7 +3,7 @@ from dataclasses import dataclass, field
 import json
 from pathlib import Path
 
-from .utils import cartesian_tuples
+from .utils import cartesian_tuples, Atom
 from .gaussian_calc import *
 
 BASIS_SETS_DIR = Path(__file__).parent / "basis_sets"
@@ -28,7 +28,7 @@ class Basis:
     def add_cgto(self, cgto: ContractedGaussian) -> None:
         self.cgtos.append(cgto)
 
-def build_basis_set(atoms: list[tuple[int, np.ndarray]], basis_type: str) -> Basis:
+def build_basis_set(atoms: list[Atom], basis_type: str) -> Basis:
     
     if basis_type not in BASIS_SETS_FILENAMES:
         raise RuntimeError(f"I do not know this basis set type: {basis_type}")
@@ -42,7 +42,8 @@ def build_basis_set(atoms: list[tuple[int, np.ndarray]], basis_type: str) -> Bas
 
     for atom in atoms:
 
-        Z, atom_coor = atom
+        Z = atom.Z
+        atom_coor = atom.coor
 
         edata = elements_file.get(str(Z))
         if edata is None:

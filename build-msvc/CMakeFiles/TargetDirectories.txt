@@ -1,0 +1,3 @@
+D:/Python/QChPy/build-msvc/CMakeFiles/integrals_cpp.dir
+D:/Python/QChPy/build-msvc/CMakeFiles/edit_cache.dir
+D:/Python/QChPy/build-msvc/CMakeFiles/rebuild_cache.dir

@@ -1,7 +1,16 @@
 import numpy as np
 from scipy.special import gamma, gammainc
+from dataclasses import dataclass
 
-vec3 = np.ndarray
+@dataclass
+class Atom:
+    Z: int
+    coor: np.ndarray
+
+@dataclass
+class Molecule:
+    atoms: list[Atom]
+    n_elec: int
 
 _SYMBOLS = [
     "X",
@@ -35,7 +44,7 @@ def cartesian_tuples(l) -> list[tuple[int, int, int]]:
 
     return out
 
-def norm2(v: vec3) -> float:
+def norm2(v: np.ndarray) -> float:
     return np.dot(v, v)
 
 def F_n(n: float, x: float, eps: float = 1e-12) -> float:
@@ -65,19 +74,18 @@ def double_factorial(n: int) -> int:
         k -= 2
     return out
 
-def read_xyz(filename: str, to_bohr: bool = True) -> tuple[int, list[int], list[vec3]]:
+def read_xyz(filename: str, to_bohr: bool = True) -> list[Atom]:
     """
     :param filename: Filename of the .xyz file
     :type filename: str
-    :return: Returns the number of atoms, list of atom types and list of atom coordinates from a given .xyz file
-    :rtype: tuple[int, list[int], list[vec3]]
+    :return: Returns a list of Atom objects from a given .xyz file
+    :rtype: list[Atom]
     """
-    number_of_atoms = None
-    atom_types = []
-    atom_coors = []
 
     assert filename.endswith(".xyz"), "File has to be in a format of .xyz!"
 
+    atoms = []
+    
     with open(filename, "r") as file:
 
         lines = file.readlines()
@@ -85,6 +93,7 @@ def read_xyz(filename: str, to_bohr: bool = True) -> tuple[int, list[int], list[
             number_of_atoms = float(lines[0].split()[0])
         except:
             raise RuntimeError("File is not in a good format")
+        
         for line in lines[2:]:
             
             content = line.strip().split()
@@ -94,7 +103,6 @@ def read_xyz(filename: str, to_bohr: bool = True) -> tuple[int, list[int], list[
             if Z is None:
                 raise ValueError(f"Unknown element symbol in XYZ: {content[0]}")
 
-            atom_types.append(Z)
             coors = np.array([float(content[1]),
                               float(content[2]),
                               float(content[3])])
@@ -102,9 +110,9 @@ def read_xyz(filename: str, to_bohr: bool = True) -> tuple[int, list[int], list[
             if to_bohr:
                 coors *= ANGSTROM_TO_BOHR
 
-            atom_coors.append(coors)
+            atoms.append(Atom(Z, coors))
+
+        if len(atoms) != number_of_atoms:
+            raise RuntimeError(f"Number of atoms in the file does not match the number specified in the first line: {len(atoms)} vs {number_of_atoms}")
             
-    if not (number_of_atoms == len(atom_types) == len(atom_coors)):
-        raise RuntimeError("The number of atoms does not match the rest of the file")
-            
-    return number_of_atoms, atom_types, atom_coors
+    return atoms

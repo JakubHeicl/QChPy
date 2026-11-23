@@ -5,3 +5,4 @@ viz_out
 *.npz
 visualization.py
 old_qchpy
+*.npy
