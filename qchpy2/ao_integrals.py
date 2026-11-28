@@ -10,6 +10,11 @@ from .gaussian import (
 )
 from .models import Atom, BasisSet, Molecule, AOIntegrals
 
+try:
+    from . import _integrals_cpp
+except ImportError:
+    _integrals_cpp = None
+    
 def pair_index(a, b):
     return a*(a+1)//2 + b
 
@@ -18,6 +23,21 @@ def report_progress(desc: str, completed: int, total: int, progress_callback: Ca
         progress_callback(desc, completed, total)
 
 def calculate_ao_integrals(basis_set: BasisSet, molecule: Molecule, eri_thresh: float = 1e-10, progress_callback: Callable[[str, int, int], None] | None = None) -> AOIntegrals:
+    if _integrals_cpp is not None:
+        overlap, core, eri, nuclear_repulsion = _integrals_cpp.calculate_ao_integrals(basis_set, molecule, eri_thresh, progress_callback)
+        
+        n = len(basis_set.cgtos)
+        overlap = np.array(overlap).reshape((n, n))
+        core = np.array(core).reshape((n, n))
+        eri = np.array(eri).reshape((n, n, n, n))
+        
+        return AOIntegrals(
+            overlap=overlap,
+            core=core,
+            eri=eri,
+            nuclear_repulsion=nuclear_repulsion
+        )
+    
     cgtos = basis_set.cgtos
     atoms = molecule.atoms
 

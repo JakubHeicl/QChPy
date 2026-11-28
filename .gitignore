@@ -6,3 +6,5 @@ viz_out
 visualization.py
 old_qchpy
 *.npy
+.venv
+.vscode
