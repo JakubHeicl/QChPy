@@ -2,6 +2,7 @@ import numpy as np
 from dataclasses import dataclass, field
 from functools import lru_cache
 from scipy.special import gamma, gammainc
+from collections.abc import Callable
 
 def boys_function(n: float, x: float, eps: float = 1e-12) -> float:
     if x < 0.0:
@@ -60,6 +61,15 @@ class PrimitiveGaussian:
 
     def __post_init__(self):
         self.norm = primitive_norm(self.alpha, self.ang)
+        
+    def to_function(self) -> Callable[[np.ndarray], float]:
+        def function(r: np.ndarray) -> float:
+            x, y, z = r - self.center
+            i, j, k = self.ang
+            
+            return self.norm * (x**i) * (y**j) * (z**k) * np.exp(-self.alpha * np.dot(r - self.center, r - self.center))
+            
+        return function
 
 @dataclass(slots=True)
 class ContractedGaussian:
@@ -68,6 +78,8 @@ class ContractedGaussian:
     ang: tuple[int, int, int]
     primitives: list[PrimitiveGaussian] = field(default_factory=list)
     norm: float | None = None
+    
+    primitive_functions: list[Callable[[np.ndarray], float]] = field(default_factory=list)
     
     def __post_init__(self):
         if self.primitives is not None and len(self.primitives) > 0:
@@ -84,6 +96,7 @@ class ContractedGaussian:
     def add_primitive(self, alpha: float, coeff: float) -> None:
         self.primitives.append(PrimitiveGaussian(alpha, self.center, self.ang, coeff))
         self.norm = self.compute_norm()  
+        self.primitive_functions.append(self.primitives[-1].to_function())
         
     def compute_norm(self) -> float:
         S = 0.0
@@ -94,6 +107,15 @@ class ContractedGaussian:
                 else:
                     S += Ap.coeff * Bp.coeff * overlap_pgto(Ap, Bp)
         return 1.0 / np.sqrt(S)
+    
+    def to_function(self) -> Callable[[np.ndarray], float]:
+        def function(r: np.ndarray) -> float:
+            value = 0.0
+            for i, p in enumerate(self.primitives):
+                value += p.coeff * self.primitive_functions[i](r)
+            return self.norm * value
+        
+        return function
 
 def product(A: PrimitiveGaussian, B: PrimitiveGaussian) -> tuple[float, float, float, np.ndarray]:
     p = A.alpha + B.alpha                      

@@ -7,6 +7,12 @@ from .gaussian import ContractedGaussian
 class Atom:
     atomic_number: int
     position: np.ndarray
+    
+    #Only used for numerical integration by the grid_integration module
+    r_m: float = 1.0
+    
+    def distance_to(self, other: Atom) -> float:
+        return np.linalg.norm(self.position - other.position)
 
 @dataclass(frozen=True, slots=True)
 class Molecule:

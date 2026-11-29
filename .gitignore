@@ -9,3 +9,4 @@ old_qchpy
 .venv
 .vscode
 exploring
+!*lebedev*.npz
