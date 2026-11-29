@@ -18,7 +18,7 @@ Vec3 operator+(const Vec3& A, const Vec3& B);
 Vec3 operator*(const double a, const Vec3& A);
 Vec3 operator/(const Vec3& A, const double a);
 
-struct PrimitiveGaussian{
+struct PrimitiveGaussian {
     double alpha;
     Vec3 center;
     Ang ang;
@@ -28,7 +28,7 @@ struct PrimitiveGaussian{
     PrimitiveGaussian(double alpha, const Vec3& center, const Ang& ang, double coeff);
 };
 
-struct ContractedGaussian{
+struct ContractedGaussian {
     Vec3 center;
     Ang ang;
     vector<PrimitiveGaussian> primitives;
