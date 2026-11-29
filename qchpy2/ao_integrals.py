@@ -11,7 +11,7 @@ from .gaussian import (
 from .models import Atom, BasisSet, Molecule, AOIntegrals
 
 try:
-    from . import _integrals_cpp
+    from .cpp import _integrals_cpp
 except ImportError:
     _integrals_cpp = None
     
