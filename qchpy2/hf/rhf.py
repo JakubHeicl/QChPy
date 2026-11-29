@@ -1,7 +1,7 @@
 import numpy as np
 
 from .scf import run_scf
-from .models import AOIntegrals, Molecule, SCFOptions, SCFResult
+from ..models import AOIntegrals, Molecule, SCFOptions, SCFResult
 
 def solve_rhf(F: np.ndarray, X: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     Fp = X.T @ F @ X

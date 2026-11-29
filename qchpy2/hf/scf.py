@@ -1,7 +1,7 @@
 import numpy as np
 from collections.abc import Callable
 
-from .models import SCFOptions, SCFResult
+from ..models import SCFOptions, SCFResult
 
 def mix_density(proposed_density: np.ndarray, previous_density: np.ndarray, damping_factor: float) -> np.ndarray:
     if damping_factor > 0.0:

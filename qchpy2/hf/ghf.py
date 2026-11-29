@@ -1,7 +1,7 @@
 import numpy as np
 from scipy.linalg import eigh
 
-from .models import SCFOptions, SCFResult, AOIntegrals, Molecule
+from ..models import SCFOptions, SCFResult, AOIntegrals, Molecule
 from .scf import run_scf
 
 def pack_ghf_matrix(A: np.ndarray) -> np.ndarray:

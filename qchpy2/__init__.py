@@ -1,6 +1,5 @@
 from .ao_integrals import calculate_ao_integrals
-from .rhf import rhf
-from .ghf import ghf
+from . import hf
 from .basis import build_basis_set
 from .transformations import transform_core, transform_eri, antisymmetrize_eri, transform_eri_ghf
 from .geometry import load_molecule_from_xyz
@@ -11,8 +10,7 @@ from . import grid_integration
 
 __all__ = [
     "calculate_ao_integrals",
-    "rhf",
-    "ghf",
+    "hf",
     "build_basis_set",
     "transform_core", "transform_eri", "antisymmetrize_eri", "transform_eri_ghf",
     "load_molecule_from_xyz",
