@@ -22,7 +22,7 @@ def lebedev_quadrature(N_omega: int) -> tuple[np.ndarray, np.ndarray]:
         raise ValueError(f"Unsupported Lebedev grid: {N_omega}. Available: {SUPPORTED_LEBEDEV_GRIDS}")
 
     filename = f"lebedev_{N_omega:03d}.npz"
-    path = files("qchpy2.grid_integration").joinpath("data", filename)
+    path = files("qchpy.grid_integration").joinpath("data", filename)
 
     with np.load(path) as grid:
         directions = grid["directions"]

@@ -1,7 +1,7 @@
 import argparse
 from pathlib import Path
 
-from qchpy.integrals import build_ao_integrals
+from legacy.qchpy.integrals import build_ao_integrals
 
 from .basis_set import BASIS_SETS_FILENAMES
 from .hf import ghf, prepare_hf, rhf
