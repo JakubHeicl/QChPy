@@ -259,7 +259,7 @@ def nucatr_pgto(A: PrimitiveGaussian, B: PrimitiveGaussian, C: np.ndarray) -> fl
     value = theta(0, i, j, k, l, m, n)
     return value*A.norm*B.norm
 
-def twoel_pgto(A: PrimitiveGaussian, B: PrimitiveGaussian, C: PrimitiveGaussian, D: PrimitiveGaussian) -> float:
+def twoel_chem_pgto(A: PrimitiveGaussian, B: PrimitiveGaussian, C: PrimitiveGaussian, D: PrimitiveGaussian) -> float:
     """
     :param A: G_A
     :type A: PrimitiveGaussian
@@ -392,6 +392,10 @@ def twoel_pgto(A: PrimitiveGaussian, B: PrimitiveGaussian, C: PrimitiveGaussian,
     value = theta(0, ix, jx, kx, lx, iy, jy, ky, ly, iz, jz, kz, lz)
     return value * A.norm * B.norm * C.norm * D.norm
 
+def twoel_phys_pgto(A: PrimitiveGaussian, B: PrimitiveGaussian, C: PrimitiveGaussian, D: PrimitiveGaussian) -> float:
+    
+    return twoel_chem_pgto(A, C, B, D)
+
 def overlap_cgto(A: ContractedGaussian, B: ContractedGaussian) -> float:
 
     S = 0
@@ -422,7 +426,7 @@ def nucatr_cgto(A: ContractedGaussian, B: ContractedGaussian, C: np.ndarray) -> 
 
     return N*A.norm*B.norm
 
-def twoel_cgto(A: ContractedGaussian, B: ContractedGaussian, C: ContractedGaussian, D: ContractedGaussian) -> float:
+def twoel_chem_cgto(A: ContractedGaussian, B: ContractedGaussian, C: ContractedGaussian, D: ContractedGaussian) -> float:
 
     E = 0
 
@@ -430,6 +434,10 @@ def twoel_cgto(A: ContractedGaussian, B: ContractedGaussian, C: ContractedGaussi
         for Bp in B.primitives:
             for Cp in C.primitives:
                 for Dp in D.primitives:
-                    E += Ap.coeff*Bp.coeff*Cp.coeff*Dp.coeff*twoel_pgto(Ap, Bp, Cp, Dp)
+                    E += Ap.coeff*Bp.coeff*Cp.coeff*Dp.coeff*twoel_chem_pgto(Ap, Bp, Cp, Dp)
 
     return E*A.norm*B.norm*C.norm*D.norm
+
+def twoel_phys_cgto(A: ContractedGaussian, B: ContractedGaussian, C: ContractedGaussian, D: ContractedGaussian) -> float:
+
+    return twoel_chem_cgto(A, C, B, D)

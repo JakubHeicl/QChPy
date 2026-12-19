@@ -3,7 +3,8 @@ from collections.abc import Callable
 
 from .gaussian import (
     ContractedGaussian,
-    twoel_cgto,
+    twoel_chem_cgto,
+    twoel_phys_cgto,
     kinetic_cgto,
     nucatr_cgto,
     overlap_cgto
@@ -66,7 +67,7 @@ def calculate_eri(cgtos: list[ContractedGaussian], eri_thresh: float = 1e-10, pr
     for i in range(n):
         for j in range(i + 1):
             pij = pair_index(i, j)
-            bounds[pij] = np.sqrt(abs(twoel_cgto(cgtos[i], cgtos[j], cgtos[i], cgtos[j])))
+            bounds[pij] = np.sqrt(abs(twoel_chem_cgto(cgtos[i], cgtos[j], cgtos[i], cgtos[j])))
             report_progress("schwarz", pij + 1, npair, progress_callback)
             
     report_progress("schwarz", npair, npair, progress_callback)
@@ -79,17 +80,17 @@ def calculate_eri(cgtos: list[ContractedGaussian], eri_thresh: float = 1e-10, pr
             completed += 1
 
             if bounds[pij] * bounds[pkl] >= eri_thresh:
-                value = twoel_cgto(cgtos[i], cgtos[j], cgtos[k], cgtos[l])
+                value = twoel_phys_cgto(cgtos[i], cgtos[k], cgtos[j], cgtos[l])
 
-                eri[i,j,k,l] = value
-                eri[j,i,k,l] = value
-                eri[i,j,l,k] = value
-                eri[j,i,l,k] = value
-                eri[k,l,i,j] = value
-                eri[l,k,i,j] = value
-                eri[k,l,j,i] = value
-                eri[l,k,j,i] = value
-            
+                eri[i, k, j, l] = value
+                eri[j, k, i, l] = value
+                eri[i, l, j, k] = value
+                eri[j, l, i, k] = value
+                eri[k, i, l, j] = value
+                eri[l, i, k, j] = value
+                eri[k, j, l, i] = value
+                eri[l, j, k, i] = value
+                            
             report_progress("eri", completed, total, progress_callback)
     
     report_progress("eri", total, total, progress_callback)
