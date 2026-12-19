@@ -55,11 +55,13 @@ double _T1D(int i, int j, double a, double b, double mu, double p, double Ai, do
 double overlap_pgto(const PrimitiveGaussian& A, const PrimitiveGaussian& B);
 double kinetic_pgto(PrimitiveGaussian& A, PrimitiveGaussian& B);
 double nucatr_pgto(PrimitiveGaussian& A, PrimitiveGaussian& B, Vec3 C);
-double twoel_pgto(PrimitiveGaussian& A, PrimitiveGaussian& B, PrimitiveGaussian& C, PrimitiveGaussian& D);
+double twoel_chem_pgto(PrimitiveGaussian& A, PrimitiveGaussian& B, PrimitiveGaussian& C, PrimitiveGaussian& D);
+double twoel_phys_pgto(PrimitiveGaussian& A, PrimitiveGaussian& B, PrimitiveGaussian& C, PrimitiveGaussian& D);
 double overlap_cgto(ContractedGaussian& A, ContractedGaussian& B);
 double kinetic_cgto(ContractedGaussian& A, ContractedGaussian& B);
 double nucatr_cgto(ContractedGaussian& A, ContractedGaussian& B, Vec3 C);
-double twoel_cgto(ContractedGaussian& A, ContractedGaussian& B, ContractedGaussian& C, ContractedGaussian& D);
+double twoel_chem_cgto(ContractedGaussian& A, ContractedGaussian& B, ContractedGaussian& C, ContractedGaussian& D);
+double twoel_phys_cgto(ContractedGaussian& A, ContractedGaussian& B, ContractedGaussian& C, ContractedGaussian& D);
 
 struct Atom {
     int atomic_number;

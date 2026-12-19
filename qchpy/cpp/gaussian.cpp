@@ -278,7 +278,7 @@ double nucatr_pgto(PrimitiveGaussian& A, PrimitiveGaussian& B, Vec3 C) {
     return value*A.norm*B.norm;
 }
 
-double twoel_pgto(PrimitiveGaussian& A, PrimitiveGaussian& B, PrimitiveGaussian& C, PrimitiveGaussian& D) {
+double twoel_chem_pgto(PrimitiveGaussian& A, PrimitiveGaussian& B, PrimitiveGaussian& C, PrimitiveGaussian& D) {
     ProductResult productAB = product(A, B);
     ProductResult productCD = product(C, D);
     double p = productAB.p; double mu = productAB.mu; double RAB2 = productAB.RAB2; Vec3 P = productAB.P;
@@ -418,6 +418,11 @@ double twoel_pgto(PrimitiveGaussian& A, PrimitiveGaussian& B, PrimitiveGaussian&
     return value * A.norm * B.norm * C.norm * D.norm;
 }
 
+double twoel_phys_pgto(PrimitiveGaussian& A, PrimitiveGaussian& B, PrimitiveGaussian& C, PrimitiveGaussian& D) {
+
+    return twoel_chem_pgto(A, C, B, D);
+}
+
 double overlap_cgto(ContractedGaussian& A, ContractedGaussian& B) {
 
     double S = 0.0;
@@ -453,7 +458,7 @@ double nucatr_cgto(ContractedGaussian& A, ContractedGaussian& B, Vec3 C) {
     }
     return N*A.norm*B.norm;
 }
-double twoel_cgto(ContractedGaussian& A, ContractedGaussian& B, ContractedGaussian& C, ContractedGaussian& D) {
+double twoel_chem_cgto(ContractedGaussian& A, ContractedGaussian& B, ContractedGaussian& C, ContractedGaussian& D) {
 
     double E = 0.0;
 
@@ -461,10 +466,15 @@ double twoel_cgto(ContractedGaussian& A, ContractedGaussian& B, ContractedGaussi
         for(PrimitiveGaussian& Bp : B.primitives) {
             for(PrimitiveGaussian& Cp : C.primitives) {
                 for(PrimitiveGaussian& Dp : D.primitives) {
-                    E += Ap.coeff*Bp.coeff*Cp.coeff*Dp.coeff*twoel_pgto(Ap, Bp, Cp, Dp);
+                    E += Ap.coeff*Bp.coeff*Cp.coeff*Dp.coeff*twoel_chem_pgto(Ap, Bp, Cp, Dp);
                 }
             }
         }
     }
     return E*A.norm*B.norm*C.norm*D.norm;
+}
+
+double twoel_phys_cgto(ContractedGaussian& A, ContractedGaussian& B, ContractedGaussian& C, ContractedGaussian& D) {
+
+    return twoel_chem_cgto(A, C, B, D);
 }

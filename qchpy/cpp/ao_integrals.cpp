@@ -33,7 +33,7 @@ Tensor calculate_eri(vector<ContractedGaussian>& cgtos, double eri_thresh, const
         for(int j = 0; j < i + 1; ++j) {
             int pij = pair_index(i, j);
             pairs[pij] = {i, j};
-            bounds[pij] = std::sqrt(std::abs(twoel_cgto(cgtos[i], cgtos[j], cgtos[i], cgtos[j])));
+            bounds[pij] = std::sqrt(std::abs(twoel_chem_cgto(cgtos[i], cgtos[j], cgtos[i], cgtos[j])));
             report_progress("schwarz", pij + 1, npair, callback);
         }
     }
@@ -48,17 +48,18 @@ Tensor calculate_eri(vector<ContractedGaussian>& cgtos, double eri_thresh, const
             completed += 1;
 
             if(bounds[pij] * bounds[pkl] >= eri_thresh) {
-                double value = twoel_cgto(cgtos[i], cgtos[j], cgtos[k], cgtos[l]);
+                double value = twoel_phys_cgto(cgtos[i], cgtos[k], cgtos[j], cgtos[l]);
 
-                eri[i][j][k][l] = value;
-                eri[j][i][k][l] = value;
-                eri[i][j][l][k] = value;
-                eri[j][i][l][k] = value;
-                eri[k][l][i][j] = value;
-                eri[l][k][i][j] = value;
-                eri[k][l][j][i] = value;
-                eri[l][k][j][i] = value;
+                eri[i][k][j][l] = value;
+                eri[j][k][i][l] = value;
+                eri[i][l][j][k] = value;
+                eri[j][l][i][k] = value;
+                eri[k][i][l][j] = value;
+                eri[l][i][k][j] = value;
+                eri[k][j][l][i] = value;
+                eri[l][j][k][i] = value;
             }
+
             if (callback && (completed % report_every == 0 || completed == total)) {
                 callback("eri", completed, total);
             }
