@@ -16,8 +16,8 @@ def transform_eri(eri_ao: np.ndarray, C: np.ndarray) -> np.ndarray:
 
 def transform_eri_ghf(eri_ao: np.ndarray, C: np.ndarray) -> np.ndarray:
     
-    return np.einsum("msp,nsq,mnkl,ktr,ltw->pqrw", C.conj(), C.conj(), eri_ao, C, C, optimize=True)
-
+    return np.einsum("msp,ntq,mnkl,ksr,ltw->pqrw", C.conj(), C.conj(), eri_ao, C, C, optimize=True)
+    
 def antisymmetrize_eri(eri: np.ndarray) -> np.ndarray:
     """
     Antisymmetrizes the two-electron integrals.
