@@ -5,7 +5,7 @@ from .transformations import transform_core, transform_eri, antisymmetrize_eri, 
 from .geometry import load_molecule_from_xyz
 from .logging import ao_integral_progress
 from .mp2 import mp2
-from .models import Atom, Molecule
+from .models import Atom, Molecule, SCFOptions
 from . import grid_integration
 
 __all__ = [
@@ -17,5 +17,5 @@ __all__ = [
     "ao_integral_progress",
     "mp2",
     "grid_integration",
-    "Atom", "Molecule"
+    "Atom", "Molecule", "SCFOptions"
 ]

@@ -28,7 +28,7 @@ class Molecule:
 @dataclass(frozen=True, slots=True)
 class SCFOptions:
     max_iterations: int = 100
-    damping_factor: float = 0.0
+    damping_factor: float = 0.1
     energy_tolerance: float = 1e-6
     density_tolerance: float = 1e-6
     
