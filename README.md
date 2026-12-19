@@ -90,6 +90,37 @@ print("Integrated electron density:", electron_count)
 
 For neutral water, the result should approach 10 electrons as the grid is refined. `N_r` is the number of radial points per atom and `N_omega` selects a Lebedev grid with 50, 110, 194, or 1454 directions. The first grid calculation may take longer while Numba compiles its functions. The `tests/` directory contains notebooks with further examples.
 
+## Visualizing molecular orbitals
+
+Install Matplotlib to plot molecular orbitals:
+
+```bash
+.venv/bin/python -m pip install matplotlib
+```
+
+Using the RHF result and basis from the example above, plot the first orbital on the xy plane:
+
+```python
+from qchpy.visualization import plot_orbital
+
+fig, ax = plot_orbital(basis_set, result.coefficients, 0, plane="xy")
+```
+
+Coordinates and limits are in bohr. Choose `plane="xy"`, `"xz"` or `"yz"` and set `position` to locate the fixed coordinate. `component="density"` plots the squared magnitude of the selected orbital. For GHF coefficients, select a spin component with `spin=0` or `spin=1`. The function returns the Matplotlib figure and axes and accepts an optional `ax` argument.
+
+For a three-dimensional view, use `plot_orbital_3d`. It displays grid voxels whose absolute value is at least `level` times the maximum, with different colors for positive and negative values. Atom positions can be shown as points:
+
+```python
+from qchpy.visualization import plot_orbital_3d
+
+fig, ax = plot_orbital_3d(
+    basis_set, result.coefficients, 0,
+    molecule=molecule, limits=(-5, 5), resolution=30, level=0.2,
+)
+```
+
+The 3D plot uses the same `spin` and `component` options as the plane plot. Increasing `resolution` makes the voxel surface finer and increases evaluation time.
+
 ## Basis sets
 
 The bundled basis sets are `STO-2G`, `STO-3G`, `STO-4G`, `STO-5G`, `STO-6G`, `3-21G`, `6-21G`, `6-31G`, `6-311G`, `6-31++G`, `6-31++G**`, and `6-311+G`. Data files are in `qchpy/basis_sets/`. Availability of individual elements depends on the chosen file.
