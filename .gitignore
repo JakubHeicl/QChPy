@@ -7,6 +7,7 @@ visualization.py
 old_qchpy
 *.npy
 .venv
+*.o
 .vscode
 exploring
 !*lebedev*.npz
