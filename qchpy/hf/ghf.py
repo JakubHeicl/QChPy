@@ -19,10 +19,10 @@ def build_F_ghf(P: np.ndarray, eri: np.ndarray, H: np.ndarray) -> np.ndarray:
 
     Hb = np.einsum("cm,as->cmas", H, delta, optimize=True)
 
-    J = np.einsum("nloo,cmnl->cm", P, eri, optimize=True)
+    J = np.einsum("nloo,cnml->cm", P, eri, optimize=True)
     Jb = np.einsum("as,cm->cmas", delta, J, optimize=True)
 
-    Kb = np.einsum("lnsa,cnlm->cmas", P, eri, optimize=True)
+    Kb = np.einsum("lnsa,clnm->cmas", P, eri, optimize=True)
 
     F = Hb + Jb - Kb
 

@@ -25,9 +25,9 @@ def build_P_rhf(C: np.ndarray, n_elec: int) -> np.ndarray:
     return P
 
 def build_F_rhf(P: np.ndarray, eri: np.ndarray, H: np.ndarray) -> np.ndarray:
-    J = np.einsum("ls,mnls->mn", P, eri, optimize=True)
+    J = np.einsum("ls,mlns->mn", P, eri, optimize=True)
 
-    K = np.einsum("ls,mlns->mn", P, eri, optimize=True)
+    K = np.einsum("ls,mnls->mn", P, eri, optimize=True)
 
     F = H + J - 0.5 * K
     F = 0.5 * (F + F.T)
