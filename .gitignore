@@ -10,4 +10,5 @@ old_qchpy
 *.o
 .vscode
 exploring
+legacy
 !*lebedev*.npz
