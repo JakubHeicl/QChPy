@@ -1,4 +1,4 @@
-PYTHON := $(abspath ../../.venv/bin/python)
+PYTHON ?= python3
 CXX := g++
 
 EXT_SUFFIX := $(shell $(PYTHON) -c 'import sysconfig; print(sysconfig.get_config_var("EXT_SUFFIX"))')
