@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name = "qchpy"
+version = "0.1.0"
+description = "Educational quantum chemistry package implementing electronic structure methods from first principles."
+readme = "README.md"
+requires-python = ">=3.14"
+
+authors = [
+    { name = "Jakub Heicl" }
+]
+
+keywords = [
+    "quantum-chemistry",
+    "hartree-fock",
+    "electronic-structure",
+    "computational-chemistry"
+]
+
+dependencies = [
+    "numpy",
+    "scipy",
+    "tqdm",
+    "numba"
+]
+
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "ruff",
+    "build"
+]
+
+notebooks = [
+    "ipykernel",
+    "ipywidgets",
+    "matplotlib"
+]
+
+
+[project.urls]
+Homepage = "https://github.com/JakubHeicl/QChPy"
+Repository = "https://github.com/JakubHeicl/QChPy"
+Issues = "https://github.com/JakubHeicl/QChPy/issues"
+
+
+[tool.setuptools]
+include-package-data = false
+
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["qchpy", "qchpy.*"]
+
+
+[tool.setuptools.package-data]
+qchpy = [
+    "basis_sets/*.txt",
+    "grid_integration/data/*.npz"
+]
+
+
+[tool.setuptools.exclude-package-data]
+"*" = ["*.so", "*.pyd", "*.o"]
