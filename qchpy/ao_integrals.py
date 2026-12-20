@@ -10,11 +10,6 @@ from .gaussian import (
     overlap_cgto
 )
 from .models import Atom, BasisSet, Molecule, AOIntegrals
-
-try:
-    from .cpp import _integrals_cpp
-except ImportError:
-    _integrals_cpp = None
     
 def pair_index(a, b):
     return a*(a+1)//2 + b
@@ -23,8 +18,23 @@ def report_progress(desc: str, completed: int, total: int, progress_callback: Ca
     if progress_callback is not None:
         progress_callback(desc, completed, total)
 
-def calculate_ao_integrals(basis_set: BasisSet, molecule: Molecule, eri_thresh: float = 1e-10, progress_callback: Callable[[str, int, int], None] | None = None) -> AOIntegrals:
-    if _integrals_cpp is not None:
+def calculate_ao_integrals(
+    basis_set: BasisSet, 
+    molecule: Molecule, 
+    eri_thresh: float = 1e-10, 
+    progress_callback: Callable[[str, int, int], None] | None = None,
+    backend: str = "cpp"
+) -> AOIntegrals:
+    
+    if backend == "cpp":
+        try:
+            from .cpp import _integrals_cpp
+            backend = "cpp"
+        except ImportError:
+            backend = "python"
+            print("C++ backend not available. Falling back to Python implementation.")
+             
+    if backend == "cpp":
         overlap, core, eri, nuclear_repulsion = _integrals_cpp.calculate_ao_integrals(basis_set, molecule, eri_thresh, progress_callback)
         
         n = len(basis_set.cgtos)
@@ -32,26 +42,23 @@ def calculate_ao_integrals(basis_set: BasisSet, molecule: Molecule, eri_thresh: 
         core = np.array(core).reshape((n, n))
         eri = np.array(eri).reshape((n, n, n, n))
         
-        return AOIntegrals(
-            overlap=overlap,
-            core=core,
-            eri=eri,
-            nuclear_repulsion=nuclear_repulsion
-        )
+    elif backend == "python":
+        
+        cgtos = basis_set.cgtos
+        atoms = molecule.atoms
+
+        overlap = calculate_S(cgtos, progress_callback=progress_callback)
+        core = calculate_h(cgtos, atoms, progress_callback=progress_callback)
+        eri = calculate_eri(cgtos, eri_thresh=eri_thresh, progress_callback=progress_callback)
+        nuclear_repulsion = calculate_nuc_E(atoms)
+    else:
+        raise ValueError(f"Unknown backend '{backend}'. Supported backends are 'cpp' and 'python'.")
     
-    cgtos = basis_set.cgtos
-    atoms = molecule.atoms
-
-    S = calculate_S(cgtos, progress_callback=progress_callback)
-    H = calculate_h(cgtos, atoms, progress_callback=progress_callback)
-    eri = calculate_eri(cgtos, eri_thresh=eri_thresh, progress_callback=progress_callback)
-    Enuc = calculate_nuc_E(atoms)
-
     return AOIntegrals(
-        overlap=S,
-        core=H,
+        overlap=overlap,
+        core=core,
         eri=eri,
-        nuclear_repulsion=Enuc
+        nuclear_repulsion=nuclear_repulsion
     )
 
 def calculate_eri(cgtos: list[ContractedGaussian], eri_thresh: float = 1e-10, progress_callback: Callable[[str, int, int], None] | None = None) -> np.ndarray:
