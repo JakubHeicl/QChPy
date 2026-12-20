@@ -11,3 +11,7 @@ __pycache__/
 #Testing
 exploring
 legacy
+
+#Build
+qchpy.egg-info/
+dist/
