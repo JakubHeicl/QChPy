@@ -1,14 +1,13 @@
-__pycache__
-viz_out
-*.com
-*.log
-*.npz
-visualization.py
-old_qchpy
-*.npy
-.venv
-*.o
+#Python
+__pycache__/
+
+# VS Code
 .vscode
+
+#Compiled binaries
+*.o
+*.so
+
+#Testing
 exploring
 legacy
-!*lebedev*.npz
